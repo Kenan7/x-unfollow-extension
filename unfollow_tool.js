@@ -6,7 +6,6 @@
 
   class TwitterSmartUnfollow {
     constructor() {
-      this.API_BASE = 'http://localhost:8000';
       this.BATCH_SIZE = 20;
       this.queue = [];
       this.processed = new Set();
@@ -18,10 +17,8 @@
     }
 
     init() {
-      this.buildPanel();
       this.observe();
       this.scan();
-      this.timer = setInterval(() => this.processQueue(), 1500);
       console.log('CondomX: Smart Unfollow initialized');
     }
 
@@ -89,97 +86,16 @@
       const batch = this.queue.splice(0, this.BATCH_SIZE);
       const req = { users: batch, platform: 'twitter' };
       this.appendRequest(req);
-      try {
-        const res = await fetch(`${this.API_BASE}/categorize-users`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req)
-        });
-        const data = await res.json();
-        this.appendResponse(data);
-        this.ingestCategories(batch, data.results || []);
-      } catch (e) {
-        console.error('CondomX: categorize-users error', e);
-      }
-    }
-
-    ingestCategories(batch, results) {
-      const byHandle = new Map(batch.map(u => [u.handle, u]));
-      results.forEach(r => {
-        const p = byHandle.get(r.handle) || byHandle.get(r.id);
-        const cats = (r.categories && r.categories.length ? r.categories : ['uncategorized']);
-        cats.forEach(cat => {
-          const arr = this.categoryMap.get(cat) || [];
-          arr.push({ handle: p.handle, name: p.name, bio: p.bio });
-          this.categoryMap.set(cat, arr);
-        });
-      });
-      this.renderCategories();
-      this.updateCounts();
-    }
-
-    // UI
-    buildPanel() {
-      if (document.getElementById('condomx-unfollow-panel')) return;
-      const panel = document.createElement('div');
-      panel.id = 'condomx-unfollow-panel';
-      panel.innerHTML = `
-        <div class="cxu-header">
-          <div>
-            <strong>CondomX · Smart Unfollow (debug)</strong>
-            <span class="cxu-counts">Processed: <span id="cxu-processed-count">0</span> · Categories: <span id="cxu-cats-count">0</span></span>
-          </div>
-          <div class="cxu-header-actions">
-            <button id="cxu-collapse">–</button>
-            <button id="cxu-close">×</button>
-          </div>
-        </div>
-        <div class="cxu-body" id="cxu-body">
-          <div class="cxu-col">
-            <div class="cxu-col-header">Processed</div>
-            <ul id="cxu-processed-list" class="cxu-list"></ul>
-          </div>
-          <div class="cxu-col">
-            <div class="cxu-col-header">Requests</div>
-            <div id="cxu-requests" class="cxu-logs"></div>
-          </div>
-          <div class="cxu-col">
-            <div class="cxu-col-header">Categories</div>
-            <div id="cxu-categories" class="cxu-categories"></div>
-            <div class="cxu-actions">
-              <button id="cxu-unfollow" class="cxu-btn">Unfollow Selected</button>
-            </div>
-          </div>
-        </div>`;
-      document.body.appendChild(panel);
-      panel.querySelector('#cxu-close').addEventListener('click', () => panel.remove());
-      const collapseBtn = panel.querySelector('#cxu-collapse');
-      collapseBtn.addEventListener('click', () => {
-        const body = panel.querySelector('#cxu-body');
-        const isHidden = body.style.display === 'none';
-        body.style.display = isHidden ? 'grid' : 'none';
-        collapseBtn.textContent = isHidden ? '–' : '+';
-      });
-      // Draggable header (simple)
-      const header = panel.querySelector('.cxu-header');
-      let dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
-      header.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button')) return; // ignore button drags
-        dragging = true;
-        panel.style.left = panel.offsetLeft + 'px';
-        panel.style.top = panel.offsetTop + 'px';
-        panel.style.right = 'auto';
-        startX = e.clientX; startY = e.clientY;
-        startLeft = panel.offsetLeft; startTop = panel.offsetTop;
-        document.body.style.userSelect = 'none';
-      });
-      window.addEventListener('mousemove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX; const dy = e.clientY - startY;
-        panel.style.left = Math.max(8, startLeft + dx) + 'px';
-        panel.style.top = Math.max(8, startTop + dy) + 'px';
-      });
-      window.addEventListener('mouseup', () => { dragging = false; document.body.style.userSelect = ''; });
-
-      panel.querySelector('#cxu-unfollow').addEventListener('click', () => this.unfollowSelected());
+      // try {
+      //   const res = await fetch(`${this.API_BASE}/categorize-users`, {
+      //     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req)
+      //   });
+      //   const data = await res.json();
+      //   this.appendResponse(data);
+      //   this.ingestCategories(batch, data.results || []);
+      // } catch (e) {
+      //   console.error('CondomX: categorize-users error', e);
+      // }
     }
 
     appendProcessed(p) {
