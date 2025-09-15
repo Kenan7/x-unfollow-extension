@@ -1,0 +1,555 @@
+
+/* ========================
+   Smart Unfollow Panel (debug)
+   ======================== */
+#condomx-unfollow-panel {
+    position: fixed !important;
+    top: 16px !important;
+    right: 16px !important;
+    width: 1024px !important;
+    max-width: calc(100vw - 24px) !important;
+    background: rgba(255,255,255,0.98) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    z-index: 2147483647 !important;
+    resize: both !important;
+    overflow: auto !important;
+}
+
+#condomx-unfollow-panel .cxu-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px !important;
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+    cursor: move !important;
+}
+
+#condomx-unfollow-panel .cxu-counts {
+    margin-left: 8px !important;
+    color: #334155 !important;
+    font-size: 12px !important;
+}
+
+#condomx-unfollow-panel .cxu-header-actions button {
+    background: #e2e8f0 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 2px 8px !important;
+    margin-left: 6px !important;
+    cursor: pointer !important;
+}
+
+#condomx-unfollow-panel .cxu-body {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1.1fr 1.3fr !important;
+    gap: 10px !important;
+    padding: 10px !important;
+}
+
+#condomx-unfollow-panel .cxu-col {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 220px !important;
+}
+
+#condomx-unfollow-panel .cxu-col-header {
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    margin-bottom: 6px !important;
+    color: #0f172a !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+#condomx-unfollow-panel .cxu-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    max-height: 420px !important;
+}
+
+#condomx-unfollow-panel .cxu-logs {
+    overflow-y: auto !important;
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-size: 11px !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+    max-height: 420px !important;
+}
+
+#condomx-unfollow-panel .cxu-pre {
+    white-space: pre-wrap !important;
+    margin: 0 0 6px 0 !important;
+}
+
+#condomx-unfollow-panel .cxu-pre-res {
+    color: #a7f3d0 !important;
+}
+
+#condomx-unfollow-panel .cxu-categories {
+    overflow-y: auto !important;
+    max-height: 420px !important;
+}
+
+#condomx-unfollow-panel .cxu-cat {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    margin-bottom: 6px !important;
+    background: white !important;
+}
+
+#condomx-unfollow-panel summary {
+    cursor: pointer !important;
+    padding: 6px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#condomx-unfollow-panel .cxu-chip {
+    background: #e2e8f0 !important;
+    border-radius: 9999px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+}
+
+#condomx-unfollow-panel .cxu-mini {
+    margin-left: auto !important;
+    font-size: 11px !important;
+    border: none !important;
+    background: #f1f5f9 !important;
+    border-radius: 9999px !important;
+    padding: 2px 8px !important;
+    cursor: pointer !important;
+}
+
+#condomx-unfollow-panel .cxu-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-top: 6px !important;
+}
+
+#condomx-unfollow-panel .cxu-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    cursor: pointer !important;
+}
+
+/* ========================
+   Followers Bulk Unfollow Panel
+   ======================== */
+.condomx-followers-panel {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 320px !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #0f1419 !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    z-index: 2147483647 !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    transition: all 0.3s ease !important;
+}
+
+.condomx-followers-panel .cfp-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 16px !important;
+    background: linear-gradient(135deg, #1d9bf0, #1a8cd8) !important;
+    color: white !important;
+    border-top-left-radius: 16px !important;
+    border-top-right-radius: 16px !important;
+    cursor: grab !important;
+    user-select: none !important;
+}
+
+.condomx-followers-panel .cfp-header:active {
+    cursor: grabbing !important;
+}
+
+.condomx-followers-panel .cfp-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+.condomx-followers-panel .cfp-icon {
+    font-size: 16px !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+}
+
+.condomx-followers-panel .cfp-count {
+    background: rgba(255, 255, 255, 0.2) !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.condomx-followers-panel .cfp-controls {
+    display: flex !important;
+    gap: 4px !important;
+}
+
+.condomx-followers-panel .cfp-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 4px 8px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    line-height: 1 !important;
+}
+
+.condomx-followers-panel .cfp-btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: scale(1.05) !important;
+}
+
+.condomx-followers-panel .cfp-btn:active {
+    transform: scale(0.95) !important;
+}
+
+.condomx-followers-panel .cfp-body {
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.condomx-followers-panel .cfp-info {
+    font-size: 12px !important;
+    color: #536471 !important;
+    text-align: center !important;
+    padding: 8px !important;
+    background: rgba(83, 100, 113, 0.05) !important;
+    border-radius: 8px !important;
+}
+
+.condomx-followers-panel .cfp-actions {
+    display: flex !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+.condomx-followers-panel .cfp-actions .cfp-btn {
+    flex: 1 !important;
+    background: #f7f9fa !important;
+    color: #0f1419 !important;
+    border: 1px solid #e1e8ed !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    border-radius: 20px !important;
+}
+
+.condomx-followers-panel .cfp-actions .cfp-btn:hover {
+    background: #e1e8ed !important;
+    transform: translateY(-1px) !important;
+}
+
+.condomx-followers-panel .cfp-unfollow {
+    background: linear-gradient(135deg, #f91880, #e1306c) !important;
+    color: white !important;
+    border: none !important;
+    flex: 2 !important;
+}
+
+.condomx-followers-panel .cfp-unfollow:hover {
+    background: linear-gradient(135deg, #e1306c, #d91e5b) !important;
+}
+
+.condomx-followers-panel .cfp-unfollow:disabled {
+    background: #aab8c2 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+.condomx-followers-panel .cfp-status {
+    font-size: 12px !important;
+    color: #536471 !important;
+    text-align: center !important;
+    padding: 4px 8px !important;
+    background: rgba(83, 100, 113, 0.05) !important;
+    border-radius: 8px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
+/* Checkboxes for individual users */
+.cfp-checkbox-container {
+    position: absolute !important;
+    bottom: 8px !important;
+    right: 8px !important;
+    z-index: 10 !important;
+    background: rgba(0, 0, 0, 0.8) !important;
+    border-radius: 6px !important;
+    padding: 2px !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.cfp-checkbox {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 20px !important;
+    height: 20px !important;
+    border: 2px solid #1d9bf0 !important;
+    border-radius: 4px !important;
+    background: white !important;
+    cursor: pointer !important;
+    position: relative !important;
+    transition: all 0.2s ease !important;
+}
+
+.cfp-checkbox:hover {
+    background: rgba(29, 155, 240, 0.1) !important;
+    transform: scale(1.1) !important;
+}
+
+.cfp-checkbox:checked {
+    background: #1d9bf0 !important;
+    border-color: #1d9bf0 !important;
+}
+
+.cfp-checkbox:checked::after {
+    content: '✓' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+}
+
+.cfp-checkbox-label {
+    cursor: pointer !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .condomx-followers-panel {
+        background: rgba(21, 32, 43, 0.95) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    
+    .condomx-followers-panel .cfp-info {
+        background: rgba(255, 255, 255, 0.05) !important;
+        color: #8b98a5 !important;
+    }
+    
+    .condomx-followers-panel .cfp-status {
+        background: rgba(255, 255, 255, 0.05) !important;
+        color: #8b98a5 !important;
+    }
+    
+    .condomx-followers-panel .cfp-actions .cfp-btn {
+        background: #273340 !important;
+        color: #ffffff !important;
+        border-color: #38444d !important;
+    }
+    
+    .condomx-followers-panel .cfp-actions .cfp-btn:hover {
+        background: #38444d !important;
+    }
+    
+    .cfp-checkbox {
+        background: #15202b !important;
+        border-color: #1d9bf0 !important;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .condomx-followers-panel {
+        width: calc(100vw - 40px) !important;
+        max-width: 320px !important;
+        right: 20px !important;
+    }
+    
+    .condomx-followers-panel .cfp-actions {
+        flex-direction: column !important;
+    }
+    
+    .condomx-followers-panel .cfp-actions .cfp-btn {
+        flex: none !important;
+    }
+}
+
+/* Settings Panel */
+.condomx-followers-panel .cfp-settings-panel {
+    padding: 16px !important;
+    border-top: 1px solid #e1e8ed !important;
+}
+
+.condomx-followers-panel .cfp-settings-header {
+    text-align: center !important;
+    margin-bottom: 20px !important;
+}
+
+.condomx-followers-panel .cfp-settings-header h3 {
+    margin: 0 0 8px 0 !important;
+    color: #0f1419 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+.condomx-followers-panel .cfp-settings-header p {
+    margin: 0 !important;
+    color: #536471 !important;
+    font-size: 12px !important;
+}
+
+.condomx-followers-panel .cfp-settings-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 20px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+}
+
+.condomx-followers-panel .cfp-setting {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.condomx-followers-panel .cfp-setting label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #0f1419 !important;
+}
+
+.condomx-followers-panel .cfp-setting input[type="number"] {
+    padding: 6px 8px !important;
+    border: 1px solid #e1e8ed !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    background: white !important;
+    color: #0f1419 !important;
+}
+
+.condomx-followers-panel .cfp-setting input[type="number"]:focus {
+    outline: none !important;
+    border-color: #1d9bf0 !important;
+    box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.2) !important;
+}
+
+.condomx-followers-panel .cfp-setting small {
+    font-size: 10px !important;
+    color: #536471 !important;
+    font-style: italic !important;
+}
+
+.condomx-followers-panel .cfp-settings-actions {
+    display: flex !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+}
+
+.condomx-followers-panel .cfp-save-settings {
+    background: linear-gradient(135deg, #1d9bf0, #1a8cd8) !important;
+    color: white !important;
+    border: none !important;
+    flex: 1 !important;
+}
+
+.condomx-followers-panel .cfp-save-settings:hover {
+    background: linear-gradient(135deg, #1a8cd8, #1870b8) !important;
+}
+
+.condomx-followers-panel .cfp-reset-settings {
+    background: #f7931e !important;
+    color: white !important;
+    border: none !important;
+    flex: 1 !important;
+}
+
+.condomx-followers-panel .cfp-reset-settings:hover {
+    background: #e8851d !important;
+}
+
+.condomx-followers-panel .cfp-close-settings {
+    background: #657786 !important;
+    color: white !important;
+    border: none !important;
+    flex: 0.5 !important;
+}
+
+.condomx-followers-panel .cfp-close-settings:hover {
+    background: #56646f !important;
+}
+
+/* Dark mode for settings */
+@media (prefers-color-scheme: dark) {
+    .condomx-followers-panel .cfp-settings-header h3 {
+        color: #ffffff !important;
+    }
+    
+    .condomx-followers-panel .cfp-settings-header p {
+        color: #8b98a5 !important;
+    }
+    
+    .condomx-followers-panel .cfp-setting label {
+        color: #ffffff !important;
+    }
+    
+    .condomx-followers-panel .cfp-setting input[type="number"] {
+        background: #15202b !important;
+        color: #ffffff !important;
+        border-color: #38444d !important;
+    }
+    
+    .condomx-followers-panel .cfp-setting small {
+        color: #8b98a5 !important;
+    }
+    
+    .condomx-followers-panel .cfp-settings-panel {
+        border-color: #38444d !important;
+    }
+}
+
+/* Mobile responsive for settings */
+@media (max-width: 768px) {
+    .condomx-followers-panel .cfp-settings-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .condomx-followers-panel .cfp-settings-actions {
+        flex-direction: column !important;
+    }
+}

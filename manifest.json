@@ -1,0 +1,29 @@
+
+{
+  "manifest_version": 3,
+  "name": "X Unfollow Tool",
+  "version": "1.0.0",
+  "description": "A tool to unfollow users on Twitter/X.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://twitter.com/*",
+        "https://x.com/*"
+      ],
+      "js": [
+        "followers_bulk_unfollow.js",
+        "unfollow_tool.js"
+      ],
+      "css": ["unfollow.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
